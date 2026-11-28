@@ -173,6 +173,42 @@ final class NewCommand extends Command
             return false;
         }
 
+        if ($dev) {
+            return $this->linkLocalCrom(dirname(__DIR__, 2).'/crom', $this->absolutePath($directory), $io);
+        }
+
+        return true;
+    }
+
+    private function linkLocalCrom(string $cromPath, string $projectPath, SymfonyStyle $io): bool
+    {
+        $io->text('Linking local crom/crom path package…');
+        $config = new Process(array_merge($this->composerBinary(), [
+            'config',
+            'repositories.crom',
+            '{"type":"path","url":"'.$cromPath.'","options":{"symlink":true}}',
+        ]), $projectPath);
+        $config->setTimeout(60);
+        $config->run();
+        if (! $config->isSuccessful()) {
+            $io->warning('Could not register local crom path repository.');
+
+            return true;
+        }
+
+        $require = new Process(array_merge($this->composerBinary(), [
+            'require',
+            'crom/crom:@dev',
+            '--no-interaction',
+        ]), $projectPath);
+        $require->setTimeout(300);
+        $require->run(function ($type, $buffer) use ($io) {
+            $io->write($buffer);
+        });
+        if (! $require->isSuccessful()) {
+            $io->warning('Local crom link failed; site still uses Packagist crom/crom.');
+        }
+
         return true;
     }
 
