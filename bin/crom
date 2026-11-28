@@ -1,0 +1,31 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+use Crom\Cli\Application;
+use Crom\Cli\NewCommand;
+
+$autoloadCandidates = [
+    __DIR__.'/../vendor/autoload.php',
+    __DIR__.'/../../../autoload.php',
+];
+
+$autoloaded = false;
+foreach ($autoloadCandidates as $autoload) {
+    if (is_file($autoload)) {
+        require $autoload;
+        $autoloaded = true;
+        break;
+    }
+}
+
+if (! $autoloaded) {
+    fwrite(STDERR, "Unable to find Composer autoload. Run composer install in crom-cli or install crom/cli globally.\n");
+    exit(1);
+}
+
+$app = new Application('Crom', '1.0.0');
+$app->add(new NewCommand);
+$app->setDefaultCommand('list');
+exit($app->run());

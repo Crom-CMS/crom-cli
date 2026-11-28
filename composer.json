@@ -1,0 +1,33 @@
+{
+    "name": "crom/cli",
+    "description": "Crom CLI — create new Crom sites (like `crom new my-site`).",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["crom", "laravel", "cms", "cli"],
+    "homepage": "https://github.com/Crom-CMS/crom-cli",
+    "support": {
+        "issues": "https://github.com/Crom-CMS/crom/issues",
+        "source": "https://github.com/Crom-CMS/crom-cli"
+    },
+    "authors": [
+        {
+            "name": "Cedric Chetty",
+            "email": "cedricchetty25@gmail.com"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "symfony/console": "^7.0",
+        "symfony/process": "^7.0"
+    },
+    "bin": [
+        "bin/crom"
+    ],
+    "autoload": {
+        "psr-4": {
+            "Crom\\Cli\\": "src/"
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
